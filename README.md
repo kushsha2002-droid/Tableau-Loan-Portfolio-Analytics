@@ -73,7 +73,7 @@ A grouped comparison shows how **median interest rates** change by homeownership
 
 This multi-layer map combines **annual income**, **homeownership categories**, and **debt-to-income ratio** to compare geographic borrower characteristics.
 
-![Layered map combining income, homeownership and debt-to-income measures](screenshots/assignment-05/income-homeownership-dti-layered.png)
+![Layered map combining income, homeownership and debt-to-income measures](screenshots/assignment-05/annual-income-map-tableau-view.png)
 
 ### Navigating the analysis
 
@@ -132,7 +132,7 @@ All **22 screenshots** are actual outputs from the Tableau workbooks, rather tha
 | [Average, median and quartiles](screenshots/assignment-03/income-average-median-quartiles.png) | Distribution reference bands |
 | [Income interval view](screenshots/assignment-03/income-95-percent-interval.png) | Income comparison with a reference interval |
 | [Loan-grade and homeownership table](screenshots/assignment-03/loan-grade-homeownership-crosstab.png) | Categorical totals and cross-tabulation |
-| [Loan amount over payment years](screenshots/assignment-03/loan-amount-polynomial-line.png) | Time-based view with fitted trend (illustrative) |
+| [Loan amount over payment years](screenshots/assignment-03/loan-amount-polynomial-line.png) | Original exploratory view; anomalous dates extending to 2074 require source validation before trend interpretation |
 
 ### Borrower comparisons (4)
 
@@ -148,10 +148,10 @@ All **22 screenshots** are actual outputs from the Tableau workbooks, rather tha
 | Visualization | What it shows |
 | --- | --- |
 | [Annual income map](screenshots/assignment-05/annual-income-map-full.png) | Income patterns across states |
-| [Annual income map in Tableau](screenshots/assignment-05/annual-income-map-tableau-view.png) | Map setup in Tableau Desktop |
-| [Income choropleth](screenshots/assignment-05/annual-income-map-blue.png) | Continuous income color scale |
-| [Selected-state comparison](screenshots/assignment-05/income-selected-states.png) | Filtered state-level view |
-| [Layered state map](screenshots/assignment-05/income-homeownership-dti-layered.png) | Income, homeownership, and debt-to-income ratio |
+| [Layered income, ownership and DTI map](screenshots/assignment-05/annual-income-map-tableau-view.png) | Dual-layer geographic comparison |
+| [Income choropleth](screenshots/assignment-05/income-homeownership-dti-layered.png) | Blue continuous income color scale |
+| [Selected-state comparison](screenshots/assignment-05/annual-income-map-blue.png) | Filtered state-level view |
+| [State income map](screenshots/assignment-05/income-selected-states.png) | Full state-level income view |
 
 ## Skills demonstrated
 
