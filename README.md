@@ -18,21 +18,21 @@ I built a Tableau portfolio analysis to explore **who borrows, why they borrow, 
 - Build interactive Tableau views using filters, calculated fields, parameters, and layered marks.
 - Communicate findings through dashboards and a guided loan-analysis presentation.
 
-## My approach and contributions
+## Analytical methodology
 
-### 1. Explore and segment loan records
+### Loan segmentation
 
 I connected the cleaned Excel dataset to Tableau and developed exploratory views using **loan purpose, loan status, homeownership, loan amount, and borrower income**. I organized categories with custom groups and sets, created $5,000 loan-amount bins, and built **Top N** views controlled by a parameter.
 
-### 2. Analyze borrower behavior and pricing
+### Borrower behavior and pricing
 
 I compared **median interest rates** by homeownership and borrowing purpose, and visualized average loan size by purpose using multiple mark encodings. I used aggregation and reference lines to help distinguish individual segments from overall patterns.
 
-### 3. Build geographic and statistical views
+### Geographic and statistical analysis
 
 I created filled U.S. state maps, selected-state views, a New England regional filter, a state-clustering visualization, and a layered map showing **average annual income, homeownership mix, and average debt-to-income ratio**. Additional views compare averages with reference lines, quartiles, and interval bands.
 
-### 4. Design interactive Tableau dashboards
+### Dashboard design
 
 I built **five dashboard objects** that bring together state-level loan maps, average monthly installments, borrower counts, filter controls, navigation buttons, and explanatory text. The concluding loan-analysis narrative summarizes what the visualizations reveal.
 
@@ -105,7 +105,7 @@ The project is saved in five original Tableau workbooks. The numbered filenames 
 | Geographic insights | [Geographic Loan Analysis](workbooks/Assignment-05-Geographic-Loan-Analysis.twbx) | 5 worksheets: state maps, regional filtering, and layered geographic marks |
 | Interactive presentation | [Interactive Dashboards](workbooks/Assignment-06-Interactive-Dashboards.twbx) | 2 source worksheets and 5 dashboards, including navigation and a guided loan-analysis view |
 
-**How to explore:** Download a packaged .twbx file and open it in Tableau Desktop. The Assignment 3 .twb is not packaged and may require reconnecting its original Excel source. The images on GitHub are static previews; native Tableau filters and navigation work inside the workbook.
+**Workbook access:** Download a packaged .twbx file and open it in Tableau Desktop. The Assignment 3 .twb is not packaged and may require reconnecting its original Excel source. The images on GitHub are static previews; native Tableau filters and navigation work inside the workbook.
 
 ## Complete visualization gallery
 
