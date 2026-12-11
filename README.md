@@ -93,6 +93,14 @@ The analysis uses the **Loan_Cleaned_ISOM845** Excel loan dataset. The source in
 
 **Metric note:** One exploratory worksheet calculates monthly installment divided by annual income and then sums that measure by loan-status set. It should not be interpreted as an average repayment-to-income ratio.
 
+### Payment-date data quality
+
+A review of all 42,535 `Last_pymnt_d` values in the Excel source embedded in `Loan-Exploration.twbx` found **83 records dated December 31, 2099** (0.195%); the other 42,452 dates fall between 2007 and 2017. The repeated future date is consistent with a placeholder, but its intended meaning is not documented. No source dates were overwritten and no loan records were deleted.
+
+Worksheet `3.8` in `Income-Maps-and-Trends.twb` now includes a worksheet-specific `Historical Payment Date` calculation and filter retaining only non-null dates in 2007–2017. This fixed range is based on the observed historical years in the embedded source, not a general lending-data validation rule. The expected retained count is 42,452 when using that source. Other worksheets retain their original definitions. The chart measures **original loan amounts grouped by last-payment year**, not actual payments received or loans originated in each year.
+
+The workbook definition was updated and structurally checked; native Tableau Desktop execution and a refreshed screenshot are pending. The old screenshot is retained below as an explicitly archived, pre-filter view and is not evidence of the corrected trend.
+
 ## Tableau workbooks
 
 The project is saved in five original Tableau workbooks. The numbered filenames reflect the original development stages; together they form this portfolio case study.
@@ -105,7 +113,7 @@ The project is saved in five original Tableau workbooks. The numbered filenames 
 | Geographic insights | [Geographic Loan Analysis](workbooks/Geographic-Loan-Analysis.twbx) | 5 worksheets: state maps, regional filtering, and layered geographic marks |
 | Interactive presentation | [Interactive Dashboards](workbooks/Interactive-Dashboards.twbx) | 2 source worksheets and 5 dashboards, including navigation and a guided loan-analysis view |
 
-**Workbook access:** Download a packaged .twbx file and open it in Tableau Desktop. The Income, Maps and Trends .twb is not packaged and may require reconnecting its original Excel source. The images on GitHub are static previews; native Tableau filters and navigation work inside the workbook.
+**Workbook access:** Download a packaged .twbx file and open it in Tableau Desktop. The Income, Maps and Trends .twb is not packaged and may require reconnecting its Excel source. To reproduce the historical payment-year view, extract `Data/Downloads/Loan_Cleaned_ISOM845.xlsx` from `Loan-Exploration.twbx` (a ZIP archive), reconnect the workbook to that Excel file in Tableau Desktop, open worksheet `3.8`, verify the `Historical Payment Date` filter retains only `Historical`, and confirm that the year axis runs from 2007 to 2017 before exporting a new screenshot. The images on GitHub are static previews; native Tableau filters and navigation work inside the workbook.
 
 ## Complete visualization gallery
 
@@ -132,7 +140,7 @@ All **22 screenshots** are actual outputs from the Tableau workbooks, rather tha
 | [Average, median and quartiles](screenshots/income-and-trends/income-average-median-quartiles.png) | Distribution reference bands |
 | [Income interval view](screenshots/income-and-trends/income-95-percent-interval.png) | Income comparison with a reference interval |
 | [Loan-grade and homeownership table](screenshots/income-and-trends/loan-grade-homeownership-crosstab.png) | Categorical totals and cross-tabulation |
-| [Loan amount over payment years](screenshots/income-and-trends/loan-amount-polynomial-line.png) | Original exploratory view; anomalous dates extending to 2074 require source validation before trend interpretation |
+| [Archived payment-year view (before date filter)](screenshots/income-and-trends/loan-amount-polynomial-line.png) | Historical screenshot of the unfiltered worksheet; not a validated trend. Use the updated workbook and refresh in Tableau Desktop. |
 
 ### Borrower comparisons (4)
 
