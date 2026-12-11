@@ -689,6 +689,9 @@
       <column caption='Int rate' datatype='real' name='[Int_rate]' role='measure' type='quantitative' />
       <column caption='Last pymnt amnt' datatype='real' name='[Last_pymnt_amnt]' role='measure' type='quantitative' />
       <column caption='Last pymnt d' datatype='date' name='[Last_pymnt_d]' role='dimension' type='ordinal' />
+      <column caption='Historical Payment Date' datatype='string' name='[Calculation_202612110001]' role='dimension' type='nominal' >
+        <calculation class='tableau' formula='IF ISNULL([Last_pymnt_d]) THEN &quot;Excluded&quot; ELSEIF YEAR([Last_pymnt_d]) &gt;= 2007 AND YEAR([Last_pymnt_d]) &lt;= 2017 THEN &quot;Historical&quot; ELSE &quot;Excluded&quot; END' />
+      </column>
       <column caption='Loan Description' datatype='string' name='[Loan_Description]' role='dimension' type='nominal' />
       <column caption='Loan grade' datatype='string' name='[Loan_grade]' role='dimension' type='nominal' />
       <column caption='Loan status (Loan!Description)' datatype='string' name='[Loan_status (Loan!Description)]' role='dimension' type='nominal' />
@@ -1071,10 +1074,22 @@
           </datasources>
           <datasource-dependencies datasource='federated.10kn3f81sl04b817hviyw13j2slm'>
             <column caption='Last pymnt d' datatype='date' name='[Last_pymnt_d]' role='dimension' type='ordinal' />
+            <column caption='Historical Payment Date' datatype='string' name='[Calculation_202612110001]' role='dimension' type='nominal' >
+              <calculation class='tableau' formula='IF ISNULL([Last_pymnt_d]) THEN &quot;Excluded&quot; ELSEIF YEAR([Last_pymnt_d]) &gt;= 2007 AND YEAR([Last_pymnt_d]) &lt;= 2017 THEN &quot;Historical&quot; ELSE &quot;Excluded&quot; END' />
+            </column>
             <column caption='Loaned Amt' datatype='integer' name='[Loaned_Amt]' role='measure' type='quantitative' />
             <column-instance column='[Loaned_Amt]' derivation='Sum' name='[sum:Loaned_Amt:qk]' pivot='key' type='quantitative' />
             <column-instance column='[Last_pymnt_d]' derivation='Year' name='[yr:Last_pymnt_d:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_202612110001]' derivation='None' name='[none:Calculation_202612110001:nk]' pivot='key' type='nominal' />
           </datasource-dependencies>
+          <filter class='categorical' column='[federated.10kn3f81sl04b817hviyw13j2slm].[none:Calculation_202612110001:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:Calculation_202612110001:nk]' member='&quot;Historical&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.10kn3f81sl04b817hviyw13j2slm].[none:Calculation_202612110001:nk]</column>
+          </slices>
           <aggregation value='true' />
         </view>
         <style />
