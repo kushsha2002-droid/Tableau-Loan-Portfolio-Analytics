@@ -47,6 +47,7 @@ These are **descriptive observations from this dataset**, not population-wide le
 | Loan pricing varies by borrower segment | Median interest rates differed across loan purposes and homeownership categories, with some groups reaching approximately **15%**. |
 | Total lending is concentrated in large states | The dataset totals approximately **$460.3M** in loaned amount; **California** leads at about **$81.8M** (7,429 borrowers). |
 | Monthly installments are fairly flat across states | Average monthly installments fall roughly between **$305 and $380** per state, so state totals are driven mainly by borrower counts. Alaska has the highest average installment but only **86 borrowers**. |
+| Historical payment-year analysis | After excluding 83 records with the undocumented 2099 date, 42,452 loans total **$459.61M** in original loan amounts. The largest last-payment-year group is **2013 ($104.78M)**. |
 | State views support targeted comparisons | The dashboard combines **loan volume**, **average monthly installment**, and record-count labels in one workflow. |
 
 ## Dashboard highlights
@@ -97,23 +98,36 @@ The analysis uses the **Loan_Cleaned_ISOM845** Excel loan dataset. The source in
 
 A review of all 42,535 `Last_pymnt_d` values in the Excel source embedded in `Loan-Exploration.twbx` found **83 records dated December 31, 2099** (0.195%); the other 42,452 dates fall between 2007 and 2017. The repeated future date is consistent with a placeholder, but its intended meaning is not documented. No source dates were overwritten and no loan records were deleted.
 
-Worksheet `3.8` in `Income-Maps-and-Trends.twb` now includes a worksheet-specific `Historical Payment Date` calculation and filter retaining only non-null dates in 2007–2017. This fixed range is based on the observed historical years in the embedded source, not a general lending-data validation rule. The expected retained count is 42,452 when using that source. Other worksheets retain their original definitions. The chart measures **original loan amounts grouped by last-payment year**, not actual payments received or loans originated in each year.
+The worksheet **Total Loan Amount by Last Payment Year (2007–2017)** (formerly `3.8`) in `Income-Maps-and-Trends.twbx` uses a worksheet-specific `Historical Payment Date` calculation and filter retaining only non-null dates in 2007–2017. This fixed range reflects the observed historical years in this dataset, not a general lending-data validation rule. The original dataset remains intact; the filter is not applied globally.
 
-The workbook definition was updated and structurally checked; native Tableau Desktop execution and a refreshed screenshot are pending. The old screenshot is retained below as an explicitly archived, pre-filter view and is not evidence of the corrected trend.
+| Validation metric | Result |
+| --- | ---: |
+| Original records | 42,535 |
+| Historical records retained | 42,452 |
+| Records excluded from this view | 83 (0.195%) |
+| Original loan amounts excluded | $689,550 |
+| Original loan amounts retained | $459,606,600 |
+| Largest last-payment-year group | 2013 ($104,780,950) |
+
+The corrected view was opened and rendered in Tableau Desktop on December 11, 2026; the filter retained `Historical`, the year axis displayed 2007–2017, and the exported chart matched the independently checked Excel aggregates. The polynomial trend line was removed in favor of a descriptive bar chart. The chart measures **original loan amounts grouped by last-payment year**, not actual payments received, loans originated in each year, or a forecast.
+
+![Validated Tableau bar chart of original loan amounts by last-payment year, 2007–2017](screenshots/income-and-trends/loan-amount-by-payment-year.png)
+
+The earlier unfiltered screenshot is retained only as an archive, not as a current analytical result.
 
 ## Tableau workbooks
 
-The project is saved in five original Tableau workbooks. The numbered filenames reflect the original development stages; together they form this portfolio case study.
+The project is organized into five packaged Tableau workbooks, covering the original development stages. Each `.twbx` bundles its data source for portable access.
 
 | Analysis stage | Workbook | Contents |
 | --- | --- | --- |
 | Data exploration | [Loan Exploration](workbooks/Loan-Exploration.twbx) | 6 worksheets: groups, sets, calculations, loan bins, and parameter-driven Top N views |
-| Statistical analysis | [Income, Maps and Trends](workbooks/Income-Maps-and-Trends.twb) | 6 worksheets: income comparisons, map, and payment-year analysis |
+| Statistical analysis | [Income, Maps and Trends](workbooks/Income-Maps-and-Trends.twbx) | 6 worksheets: income comparisons, map, and payment-year analysis |
 | Borrower comparisons | [Borrower Comparisons](workbooks/Borrower-Comparisons.twbx) | 2 worksheets: median rates and loan purpose comparisons |
 | Geographic insights | [Geographic Loan Analysis](workbooks/Geographic-Loan-Analysis.twbx) | 5 worksheets: state maps, regional filtering, and layered geographic marks |
 | Interactive presentation | [Interactive Dashboards](workbooks/Interactive-Dashboards.twbx) | 2 source worksheets and 5 dashboards, including navigation and a guided loan-analysis view |
 
-**Workbook access:** Download a packaged .twbx file and open it in Tableau Desktop. The Income, Maps and Trends .twb is not packaged and may require reconnecting its Excel source. To reproduce the historical payment-year view, extract `Data/Downloads/Loan_Cleaned_ISOM845.xlsx` from `Loan-Exploration.twbx` (a ZIP archive), reconnect the workbook to that Excel file in Tableau Desktop, open worksheet `3.8`, verify the `Historical Payment Date` filter retains only `Historical`, and confirm that the year axis runs from 2007 to 2017 before exporting a new screenshot. The images on GitHub are static previews; native Tableau filters and navigation work inside the workbook.
+**Workbook access:** Download a packaged `.twbx` file and open it in a compatible version of Tableau Desktop. The updated Income, Maps and Trends workbook includes the Excel source, so no separate dataset download should be required. To reproduce the historical payment-year view, open **Total Loan Amount by Last Payment Year (2007–2017)**, confirm the `Historical Payment Date` filter retains only `Historical`, and check that the displayed years are 2007–2017. The images on GitHub are static previews; native Tableau filters and navigation work inside the workbook.
 
 ## Complete visualization gallery
 
@@ -140,7 +154,7 @@ All **22 screenshots** are actual outputs from the Tableau workbooks, rather tha
 | [Average, median and quartiles](screenshots/income-and-trends/income-average-median-quartiles.png) | Distribution reference bands |
 | [Income interval view](screenshots/income-and-trends/income-95-percent-interval.png) | Income comparison with a reference interval |
 | [Loan-grade and homeownership table](screenshots/income-and-trends/loan-grade-homeownership-crosstab.png) | Categorical totals and cross-tabulation |
-| [Archived payment-year view (before date filter)](screenshots/income-and-trends/loan-amount-polynomial-line.png) | Historical screenshot of the unfiltered worksheet; not a validated trend. Use the updated workbook and refresh in Tableau Desktop. |
+| [Total loan amount by last-payment year](screenshots/income-and-trends/loan-amount-by-payment-year.png) | Verified historical bar chart (2007–2017); excludes the undocumented 2099 dates. |
 
 ### Borrower comparisons (4)
 
@@ -163,7 +177,7 @@ All **22 screenshots** are actual outputs from the Tableau workbooks, rather tha
 
 ## Skills demonstrated
 
-**Tableau** · **Interactive dashboards** · **Data storytelling** · **Data visualization** · **Calculated fields** · **Parameters** · **Top N filters** · **Groups and sets** · **Reference lines** · **State-level choropleth maps** · **Dual-axis/layered maps** · **Descriptive statistics** · **Borrower segmentation** · **Excel data connections**
+**Tableau** · **Interactive dashboards** · **Data storytelling** · **Data visualization** · **Calculated fields** · **Parameters** · **Top N filters** · **Groups and sets** · **Reference lines** · **State-level choropleth maps** · **Dual-axis/layered maps** · **Descriptive statistics** · **Data quality validation** · **Borrower segmentation** · **Excel data connections**
 
 ## Project background and attribution
 
