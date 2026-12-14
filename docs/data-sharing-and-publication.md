@@ -1,6 +1,6 @@
 # Dataset sharing and provenance
 
-This repository contains Tableau coursework and four packaged `.twbx` workbooks, each including an Excel loan dataset with record-level fields. The project owner has confirmed sharing permission for the dataset and has chosen to publish this repository publicly.
+This repository contains Tableau dashboards and four packaged `.twbx` workbooks, each including an Excel loan dataset with record-level fields. The project owner has confirmed sharing permission for the dataset and has chosen to publish this repository publicly.
 
 ## Important notes
 
